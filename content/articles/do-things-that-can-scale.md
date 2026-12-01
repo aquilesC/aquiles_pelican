@@ -1,7 +1,7 @@
 ---
 Title: Do things that can scale
 Slug: do-things-that-can-scale
-Date: 2025-11-04
+Date: 2023-12-16
 Category: Deep Tech Strategy
 Tags:
   - advice

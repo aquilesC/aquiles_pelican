@@ -1,7 +1,7 @@
 ---
 Title: Solve or remove a problem
 Slug: solve-or-remove-a-problem
-Date: 2025-11-04
+Date: 2024-09-26
 Category: Entrepreneurship
 Tags:
   - problems

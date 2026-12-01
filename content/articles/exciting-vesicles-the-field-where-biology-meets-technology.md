@@ -2,7 +2,7 @@
 Title: Exciting Vesicles – the field where biology meets technology
 SEO_Title: "Extracellular Vesicles: Where Biology Meets Technology"
 Slug: exciting-vesicles-the-field-where-biology-meets-technology
-Date: 2025-11-04
+Date: 2023-06-29
 Category: Science
 Tags:
   - biology

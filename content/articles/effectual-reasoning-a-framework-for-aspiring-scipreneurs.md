@@ -1,8 +1,9 @@
 ---
 Title: Effectual reasoning, a framework for aspiring scipreneurs
-SEO_Title: "Effectual Reasoning for Science Entrepreneurs | Aquiles"
+SEO_Title: "Effectual Reasoning: Meaning, Examples & vs Causal Thinking"
+SEO_Description: "What is effectual reasoning? A plain definition, how effectual thinking differs from causal reasoning, and real examples from building a deep-tech startup."
 Slug: effectual-reasoning-a-framework-for-aspiring-scipreneurs
-Date: 2025-11-04
+Date: 2024-01-27
 Category: Science Commercialization
 Tags:
   - frameworks

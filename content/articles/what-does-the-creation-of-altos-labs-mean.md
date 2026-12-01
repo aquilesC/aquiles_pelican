@@ -1,8 +1,9 @@
 ---
 Title: What does the creation of Altos Labs mean
-SEO_Title: "What Does the Creation of Altos Labs Mean? | Aquiles"
+SEO_Title: "Altos Labs: What Billionaire-Funded Research Means for Science"
+SEO_Description: "Altos Labs launched with about $3 billion to pursue cell rejuvenation. What it, Calico and similar billionaire-funded labs mean for academia and scientists."
 Slug: what-does-the-creation-of-altos-labs-mean
-Date: 2025-11-04
+Date: 2022-03-04
 Category: Deep Tech Strategy
 Tags:
   - biotech

@@ -1,14 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  {# Hub pages change when content changes, not on every build: use the newest
+     content date so Google keeps trusting lastmod. #}
+  {% set ns = namespace(latest=none) %}
+  {% for c in articles + pages %}{% set d = c.modified or c.date %}{% if d and (ns.latest is none or d > ns.latest) %}{% set ns.latest = d %}{% endif %}{% endfor %}
   <url>
     <loc>{{ CANONICAL_SITEURL }}/</loc>
-    <lastmod>{{ BUILD_DATE }}</lastmod>
+    <lastmod>{{ ns.latest.strftime('%Y-%m-%d') if ns.latest else BUILD_DATE }}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
     <loc>{{ CANONICAL_SITEURL }}/articles/</loc>
-    <lastmod>{{ BUILD_DATE }}</lastmod>
+    <lastmod>{{ ns.latest.strftime('%Y-%m-%d') if ns.latest else BUILD_DATE }}</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>

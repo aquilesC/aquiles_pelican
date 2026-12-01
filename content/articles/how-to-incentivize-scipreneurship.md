@@ -1,7 +1,7 @@
 ---
 Title: How to incentivize scipreneurship
 Slug: how-to-incentivize-scipreneurship
-Date: 2025-11-04
+Date: 2023-12-09
 Category: Science Commercialization
 Tags:
   - academic-entrepreneurship

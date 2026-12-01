@@ -1,7 +1,7 @@
 ---
 Title: Entrepreneurial Mindset for Scientists
 Slug: entrepreneurial-mindset-for-scientists
-Date: 2025-11-04
+Date: 2024-01-24
 Category: Science Commercialization
 Tags:
   - mindset

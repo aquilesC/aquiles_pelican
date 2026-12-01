@@ -1,7 +1,7 @@
 ---
 Title: There and back again 13 years apart
 Slug: there-and-back-again-13-years-apart
-Date: 2025-11-04
+Date: 2022-11-01
 Category: Personal
 Tags:
   - academic-entrepreneurship

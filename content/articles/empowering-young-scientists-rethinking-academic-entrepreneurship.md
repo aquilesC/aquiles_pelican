@@ -2,7 +2,7 @@
 Title: "Empowering Young Scientists: Rethinking ‘Academic’ Entrepreneurship"
 SEO_Title: "Rethinking Academic Entrepreneurship for Young Scientists"
 Slug: empowering-young-scientists-rethinking-academic-entrepreneurship
-Date: 2025-11-04
+Date: 2023-07-26
 Category: Science Commercialization
 Tags:
   - academic-entrepreneurship

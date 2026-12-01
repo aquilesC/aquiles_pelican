@@ -2,7 +2,7 @@
 Title: After a Failure, Revert to the Last Known Working State
 SEO_Title: "After a Failure, Revert to the Last Known Working State"
 Slug: after-a-failure-revert-to-the-last-known-working-state
-Date: 2025-11-04
+Date: 2022-01-08
 Category: Personal
 Tags:
   - advice

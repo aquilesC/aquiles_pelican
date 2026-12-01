@@ -1,7 +1,7 @@
 ---
 Title: Professors can enable scipreneurs
 Slug: professors-can-enable-scipreneurs
-Date: 2025-11-04
+Date: 2023-12-01
 Category: Science Commercialization
 Tags:
   - academic-entrepreneurship
