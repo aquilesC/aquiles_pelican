@@ -8,7 +8,6 @@
 /services/deep-dive/ /services/ 301
 /index2.html / 301
 /articles/index2.html /articles/ 301
-/author/* /work/ 301
 
 # Legacy URLs from the old WordPress site and old article paths.
 # Generated from GA4 + Search Console 404 audit (2026-12).
@@ -1224,3 +1223,7 @@
 /zettlr/ https://notes.aquiles.me/zettlr/ 301
 /zoom/ https://notes.aquiles.me/zoom/ 301
 /zotero/ https://notes.aquiles.me/zotero/ 301
+
+# Dynamic rules (splats/placeholders) must come last: Cloudflare counts
+# every rule after the first dynamic one as dynamic (limit 100).
+/author/* /work/ 301
