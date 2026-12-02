@@ -1,5 +1,6 @@
 Title: Founder & Product Sparring
-Slug: services/golden-hour
+Slug: services/sparring
+Service_type: Advisory
 Date: 2026-11-22
 Status: published
 Template: service_page

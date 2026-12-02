@@ -1,0 +1,129 @@
+{% extends "base.html" %}
+{% from 'includes/icons.html' import icon %}
+{% from 'includes/person_jsonld.html' import person_ref, book_node, paper_node, thesis_node with context %}
+
+{% block title %}{% if page.seo_title %}{{ page.seo_title }}{% else %}{{ page.title }} | {{ SITENAME }}{% endif %}{% endblock %}
+{% block description %}{{ page.seo_description|default(page.summary)|striptags|truncate(160) }}{% endblock %}
+{% block canonical_url %}{{ CANONICAL_SITEURL }}/{{ page.url }}{% endblock %}
+
+{% block structured_data %}
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "CollectionPage",
+      "@id": "{{ CANONICAL_SITEURL }}/{{ page.url }}#page",
+      "url": "{{ CANONICAL_SITEURL }}/{{ page.url }}",
+      "name": {{ page.title|striptags|tojson }},
+      "description": {{ page.summary|striptags|tojson }},
+      "isPartOf": { "@id": "{{ CANONICAL_SITEURL }}/#website" },
+      "about": {{ person_ref() }},
+      "hasPart": [
+        { "@id": "{{ CANONICAL_SITEURL }}/#book-python-for-the-lab" },
+        { "@id": "{{ THESIS.handle }}" }{% for pub in PUBLICATIONS_LIST if pub.doi %},
+        { "@id": "https://doi.org/{{ pub.doi }}" }{% endfor %}
+      ]
+    },
+    {{ book_node() }},
+    {{ thesis_node() }}{% for pub in PUBLICATIONS_LIST if pub.doi %},
+    {{ paper_node(pub) }}{% endfor %},
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        { "@type": "ListItem", "position": 1, "name": "Home", "item": "{{ CANONICAL_SITEURL }}/" },
+        { "@type": "ListItem", "position": 2, "name": "Publications", "item": "{{ CANONICAL_SITEURL }}/{{ page.url }}" }
+      ]
+    }
+  ]
+}
+</script>
+{% endblock %}
+
+{% block content %}
+  <section class="page-hero">
+    <div class="container-site text-center max-w-3xl mx-auto">
+      <span class="kicker mb-xs"><span>Book · Thesis · Peer-reviewed research</span></span>
+      <h1 class="font-heading mb-md">{{ page.title }}</h1>
+      <p class="page-hero-lead max-w-2xl mx-auto">{{ page.summary }}</p>
+    </div>
+    <svg class="page-hero-wave" viewBox="0 0 1440 80" preserveAspectRatio="none" fill="currentColor" aria-hidden="true">
+      <path d="M0,32 C280,72 520,12 800,48 C1080,84 1280,24 1440,40 L1440,80 L0,80 Z"></path>
+    </svg>
+  </section>
+
+  <div class="section pt-8">
+    <div class="container-site max-w-4xl mx-auto">
+      {% if page.content %}
+      <div class="prose prose-site max-w-reading mx-auto mb-2xl">
+        {{ page.content }}
+      </div>
+      {% endif %}
+
+      <!-- Book -->
+      <section id="book" class="mb-3xl" aria-labelledby="book-heading">
+        <h2 id="book-heading" class="section-title mb-lg">Book</h2>
+        <article class="card p-lg">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-xs mb-xs">
+            <span class="kicker text-accent">{{ BOOK.publisher }} · {{ BOOK.format }} · {{ BOOK.pages }} pages</span>
+            <time datetime="{{ BOOK.date_iso }}" class="text-meta text-text-secondary">{{ BOOK.year }}</time>
+          </div>
+          <h3 class="text-h4 font-heading font-bold text-text-primary mb-xs">
+            <a href="{{ BOOK.url }}" target="_blank" rel="noopener" class="hover:text-accent transition-colors">{{ BOOK.title }} {{ icon('external', 'w-3.5 h-3.5 inline ml-1') }}</a>
+          </h3>
+          <p class="text-small text-text-secondary mb-xs">{{ BOOK.description }}</p>
+          <p class="text-meta text-text-secondary">ISBN {{ BOOK.isbn }} · <a href="{{ SITEURL }}/python-for-the-lab/" class="text-accent hover:underline">The story behind the book</a></p>
+        </article>
+      </section>
+
+      <!-- Thesis -->
+      <section id="thesis" class="mb-3xl" aria-labelledby="thesis-heading">
+        <h2 id="thesis-heading" class="section-title mb-lg">PhD thesis</h2>
+        <article class="card p-lg">
+          <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-xs mb-xs">
+            <span class="kicker text-accent">{{ THESIS.institution }} · {{ THESIS.series }}</span>
+            <time datetime="{{ THESIS.defense_date }}" class="text-meta text-text-secondary">{{ THESIS.defense_date_text }}</time>
+          </div>
+          <h3 class="text-h4 font-heading font-bold text-text-primary mb-xs">
+            <a href="{{ THESIS.handle }}" target="_blank" rel="noopener" class="hover:text-accent transition-colors">{{ THESIS.title }} {{ icon('external', 'w-3.5 h-3.5 inline ml-1') }}</a>
+          </h3>
+          <p class="text-small text-text-secondary mb-xs">{{ THESIS.degree }}, supervised by {{ THESIS.supervisor }}. Defended on {{ THESIS.defense_date_text }}.</p>
+          <p class="text-meta text-text-secondary">ISBN {{ THESIS.isbn }} · Handle <a href="{{ THESIS.handle }}" class="text-accent hover:underline" target="_blank" rel="noopener">{{ THESIS.handle|replace('https://', '') }}</a> · <a href="{{ SITEURL }}/phd/" class="text-accent hover:underline">About the research</a></p>
+        </article>
+      </section>
+
+      <!-- Papers -->
+      <section id="papers" class="mb-3xl" aria-labelledby="papers-heading">
+        <h2 id="papers-heading" class="section-title mb-lg">Papers &amp; preprints</h2>
+        <ol class="space-y-md">
+          {% for pub in PUBLICATIONS_LIST if pub.doi %}
+          <li class="card p-lg">
+            <div class="flex flex-col sm:flex-row sm:items-baseline justify-between gap-xs mb-xs">
+              <span class="kicker text-accent">{{ pub.venue }}</span>
+              <time datetime="{{ pub.date_iso }}" class="text-meta text-text-secondary">{{ pub.year }}</time>
+            </div>
+            <h3 class="text-h4 font-heading font-bold text-text-primary mb-xs">
+              <a href="https://doi.org/{{ pub.doi }}" target="_blank" rel="noopener" class="hover:text-accent transition-colors">{{ pub.title }} {{ icon('external', 'w-3.5 h-3.5 inline ml-1') }}</a>
+            </h3>
+            <p class="text-meta text-text-secondary mb-xs">{{ pub.authors|replace(PERSON_PROFILE.name, '<strong class="text-text-primary">' ~ PERSON_PROFILE.name ~ '</strong>')|safe }}</p>
+            <p class="text-small text-text-secondary mb-xs">{{ pub.description }}</p>
+            <p class="text-meta text-text-secondary">DOI <a href="https://doi.org/{{ pub.doi }}" class="text-accent hover:underline" target="_blank" rel="noopener">{{ pub.doi }}</a></p>
+          </li>
+          {% endfor %}
+        </ol>
+      </section>
+
+      <!-- Identity records -->
+      <section class="bg-muted-bg p-xl md:p-2xl rounded-2xl border border-border text-center">
+        <h2 class="text-h3 font-heading font-bold mb-xs">Author records</h2>
+        <p class="text-small text-text-secondary mb-lg">The same author across publishers and databases.</p>
+        <div class="flex flex-wrap justify-center gap-md">
+          {% if ORCID_URL %}
+          <a href="{{ ORCID_URL }}" target="_blank" rel="me noopener noreferrer" class="btn btn-primary"><span>ORCID {{ ORCID_URL|replace('https://orcid.org/', '') }}</span>{{ icon('external', 'w-3.5 h-3.5') }}</a>
+          {% endif %}
+          <a href="https://github.com/{{ GITHUB_USERNAME }}" target="_blank" rel="me noopener noreferrer" class="btn btn-secondary">{{ icon('github', 'w-4 h-4') }}<span>GitHub</span></a>
+        </div>
+      </section>
+    </div>
+  </div>
+{% endblock %}

@@ -33,7 +33,24 @@
             {{ icon('github', 'w-5 h-5') }}
           </a>
           {% endif %}
-          {% if FEED_ALL_RSS %}
+          {% if ORCID_URL %}
+          <a href="{{ ORCID_URL }}"
+             target="_blank"
+             rel="me noopener noreferrer"
+             class="icon-btn text-meta font-bold"
+             aria-label="ORCID record">
+            iD
+          </a>
+          {% endif %}
+          {% if FEED_ALL_ATOM %}
+          <a href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}"
+             rel="alternate"
+             type="application/atom+xml"
+             class="icon-btn"
+             aria-label="Full-text Atom feed">
+            {{ icon('rss', 'w-5 h-5') }}
+          </a>
+          {% elif FEED_ALL_RSS %}
           <a href="{{ SITEURL }}/{{ FEED_ALL_RSS }}"
              target="_blank"
              rel="alternate"
@@ -51,8 +68,11 @@
         <h3 class="text-h4 mb-md font-heading font-semibold text-text-primary">Explore</h3>
         <ul class="space-y-xs">
           <li><a href="{{ SITEURL }}/" class="footer-link">Home</a></li>
-          <li><a href="{{ SITEURL }}/work/" class="footer-link">Experience &amp; Publications</a></li>
+          <li><a href="{{ SITEURL }}/work/" class="footer-link">Experience</a></li>
+          <li><a href="{{ SITEURL }}/projects/" class="footer-link">Projects</a></li>
+          <li><a href="{{ SITEURL }}/publications/" class="footer-link">Publications</a></li>
           <li><a href="{{ SITEURL }}/articles/" class="footer-link">Writing</a></li>
+          <li><a href="{{ SITEURL }}/services/" class="footer-link">Speaking &amp; Advisory</a></li>
           <li><a href="{{ SITEURL }}/contact/" class="footer-link">Contact</a></li>
         </ul>
       </div>
@@ -61,9 +81,11 @@
       <div class="md:col-span-3 lg:col-span-3">
         <h3 class="text-h4 mb-md font-heading font-semibold text-text-primary">More</h3>
         <ul class="space-y-xs">
-          <li><a href="{{ SITEURL }}/services/" class="footer-link">Speaking &amp; Advisory</a></li>
-          <li><a href="{{ PYTHON_FOR_THE_LAB_URL }}" target="_blank" rel="me noopener noreferrer" class="footer-link">Python for the Lab</a></li>
-          <li><a href="{{ DIGITAL_GARDEN_URL }}" target="_blank" rel="me noopener noreferrer" class="footer-link">Digital Garden</a></li>
+          <li><a href="{{ SITEURL }}/media-kit/" class="footer-link">Media kit</a></li>
+          <li><a href="{{ PYTHON_FOR_THE_LAB_URL }}" target="_blank" rel="noopener" class="footer-link">Python for the Lab</a></li>
+          <li><a href="https://notes.aquiles.me/" target="_blank" rel="noopener" class="footer-link">Notes (digital garden)</a></li>
+          {% if FEED_ALL_ATOM %}<li><a href="{{ SITEURL }}/{{ FEED_ALL_ATOM }}" class="footer-link">Atom feed (full text)</a></li>{% endif %}
+          {% if FEED_ALL_RSS %}<li><a href="{{ SITEURL }}/{{ FEED_ALL_RSS }}" class="footer-link">RSS feed</a></li>{% endif %}
           <li class="pt-sm"><a href="{{ SITEURL }}/privacy/" class="footer-link">Privacy Policy</a></li>
           <li><a href="{{ SITEURL }}/terms/" class="footer-link">Terms of Use</a></li>
         </ul>

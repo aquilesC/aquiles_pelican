@@ -18,7 +18,8 @@ RELATIVE_URLS = False
 FEED_DOMAIN = SITEURL
 FEED_ALL_ATOM = 'feeds/all.atom.xml'
 FEED_ALL_RSS = 'feed.rss'
-CATEGORY_FEED_ATOM = 'feeds/{slug}.atom.xml'
+# Per-category feeds were built but never linked or used, so they are off.
+CATEGORY_FEED_ATOM = None
 
 DELETE_OUTPUT_DIRECTORY = True
 

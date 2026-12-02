@@ -13,6 +13,7 @@
 {% endblock %}
 
 {% block structured_data %}
+{% from 'includes/person_jsonld.html' import person_full with context %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -21,8 +22,8 @@
       "@type": "WebSite",
       "@id": "{{ CANONICAL_SITEURL }}/#website",
       "url": "{{ CANONICAL_SITEURL }}/",
-      "name": "{{ SITENAME|e }}",
-      "description": "{{ SITE_DESCRIPTION|e }}",
+      "name": {{ SITENAME|tojson }},
+      "description": {{ SITE_DESCRIPTION|tojson }},
       "inLanguage": "en",
       "publisher": {
         "@id": "{{ CANONICAL_SITEURL }}/#person"
@@ -33,7 +34,7 @@
       "@id": "{{ CANONICAL_SITEURL }}/#profilepage",
       "url": "{{ CANONICAL_SITEURL }}/",
       "name": "Aquiles Carattino | Deep-Tech Product & Engineering Leader",
-      "description": "{{ SITE_DESCRIPTION|e }}",
+      "description": {{ SITE_DESCRIPTION|tojson }},
       "dateModified": "{{ BUILD_DATE }}",
       "isPartOf": {
         "@id": "{{ CANONICAL_SITEURL }}/#website"
@@ -42,53 +43,7 @@
         "@id": "{{ CANONICAL_SITEURL }}/#person"
       }
     },
-    {
-      "@type": "Person",
-      "@id": "{{ CANONICAL_SITEURL }}/#person",
-      "name": "{{ PERSON_PROFILE.name|e }}",
-      "alternateName": "{{ PERSON_PROFILE.alternate_name|e }}",
-      "url": "{{ CANONICAL_SITEURL }}/",
-      "image": "{{ CANONICAL_SITEURL }}/images/aquiles_carattino_bw.jpeg",
-      "jobTitle": "{{ PERSON_PROFILE.job_title|e }}",
-      "description": "{{ SITE_DESCRIPTION|e }}",
-      "worksFor": {
-        "@type": "Organization",
-        "name": "{{ PERSON_PROFILE.employer|e }}",
-        "alternateName": "{{ PERSON_PROFILE.employer_short|e }}",
-        "url": "{{ PERSON_PROFILE.employer_url }}"
-      },
-      "homeLocation": {
-        "@type": "Place",
-        "name": "{{ PERSON_PROFILE.location|e }}"
-      },
-      "alumniOf": [
-        {
-          "@type": "CollegeOrUniversity",
-          "name": "Leiden University",
-          "sameAs": "https://www.universiteitleiden.nl/"
-        },
-        {
-          "@type": "CollegeOrUniversity",
-          "name": "University of Buenos Aires",
-          "sameAs": "https://www.uba.ar/"
-        }
-      ],
-      "knowsAbout": [
-        {% for topic in PERSON_PROFILE.knows_about %}
-        "{{ topic|e }}"{% if not loop.last %},{% endif %}
-        {% endfor %}
-      ],
-      "knowsLanguage": [
-        {% for lang in PERSON_PROFILE.languages %}
-        "{{ lang.name|e }}"{% if not loop.last %},{% endif %}
-        {% endfor %}
-      ],
-      "sameAs": [
-        {% for link in PERSON_PROFILE.same_as %}
-        "{{ link }}"{% if not loop.last %},{% endif %}
-        {% endfor %}
-      ]
-    }
+    {{ person_full() }}
   ]
 }
 </script>
@@ -167,7 +122,7 @@
               Over the past decade, my work has spanned the full lifecycle of technically complex hardware and instrumentation: managing product roadmaps and semiconductor business development at <a href="{{ SITEURL }}/vsparticle/" class="font-medium text-accent hover:underline">VSParticle</a>, co-founding <a href="{{ SITEURL }}/dispertech/" class="font-medium text-accent hover:underline">Dispertech</a> through pre-seed and seed funding, authoring <a href="{{ SITEURL }}/python-for-the-lab/" class="font-medium text-accent hover:underline">Python for the Lab</a>, and earning a <a href="{{ SITEURL }}/phd/" class="font-medium text-accent hover:underline">PhD in Physics at Leiden University</a>.
             </p>
             <p>
-              I write here to organize lessons on deep-tech product strategy, leadership, and science commercialization, complemented by working notes in my <a href="{{ DIGITAL_GARDEN_URL }}" target="_blank" rel="me noopener noreferrer" class="font-medium text-accent hover:underline">digital garden {{ icon('external', 'w-3.5 h-3.5 inline') }}</a>.
+              I write here to organize lessons on deep-tech product strategy, leadership, and science commercialization, complemented by working notes in my <a href="{{ DIGITAL_GARDEN_URL }}" target="_blank" rel="noopener" class="font-medium text-accent hover:underline">digital garden {{ icon('external', 'w-3.5 h-3.5 inline') }}</a>.
             </p>
           </div>
 

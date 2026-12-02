@@ -30,14 +30,15 @@
 {% endblock %}
 
 {% block structured_data %}
+  {% from 'includes/person_jsonld.html' import person_ref with context %}
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
         "@type": "BlogPosting",
-        "headline": "{{ article.title|e }}",
-        "description": "{{ article.summary|striptags|truncate(200)|e }}",
+        "headline": {{ article.title|striptags|tojson }},
+        "description": {{ article.seo_description|default(article.summary)|striptags|truncate(200)|tojson }},
         "url": "{{ CANONICAL_SITEURL }}/{{ article.url }}",
         {% if article.hero_image %}
         "image": "{{ CANONICAL_SITEURL }}/{{ article.hero_image }}",
@@ -48,12 +49,7 @@
         {% endif %}
         "datePublished": "{{ article.date.isoformat() }}",
         {% if article.modified %}"dateModified": "{{ article.modified.isoformat() }}",{% else %}"dateModified": "{{ article.date.isoformat() }}",{% endif %}
-        "author": {
-          "@type": "Person",
-          "@id": "{{ CANONICAL_SITEURL }}/#person",
-          "name": "{{ article.author|default(AUTHOR)|e }}",
-          "url": "{{ CANONICAL_SITEURL }}/"
-        },
+        "author": {{ person_ref() }},
         "publisher": {
           "@id": "{{ CANONICAL_SITEURL }}/#person"
         },
@@ -61,8 +57,8 @@
           "@type": "WebPage",
           "@id": "{{ CANONICAL_SITEURL }}/{{ article.url }}"
         }{% if article.category %},
-        "articleSection": "{{ article.category.name|e }}"{% endif %}{% if article.tags %},
-        "keywords": "{{ article.tags|map(attribute='name')|join(', ')|e }}"{% endif %}
+        "articleSection": {{ article.category.name|tojson }}{% endif %}{% if article.tags %},
+        "keywords": {{ article.tags|map(attribute='name')|join(', ')|tojson }}{% endif %}
       },
       {
         "@type": "BreadcrumbList",
@@ -82,19 +78,19 @@
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "{{ article.category.name|e }}",
+            "name": {{ article.category.name|tojson }},
             "item": "{{ CANONICAL_SITEURL }}/{{ article.category.url }}"
           },
           {
             "@type": "ListItem",
             "position": 4,
-            "name": "{{ article.title|e }}",
+            "name": {{ article.title|striptags|tojson }},
             "item": "{{ CANONICAL_SITEURL }}/{{ article.url }}"
           }{% else %},
           {
             "@type": "ListItem",
             "position": 3,
-            "name": "{{ article.title|e }}",
+            "name": {{ article.title|striptags|tojson }},
             "item": "{{ CANONICAL_SITEURL }}/{{ article.url }}"
           }{% endif %}
         ]

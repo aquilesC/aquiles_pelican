@@ -8,17 +8,16 @@
 {% block canonical_url %}{{ CANONICAL_SITEURL }}/contact/{% endblock %}
 
 {% block structured_data %}
+{% from 'includes/person_jsonld.html' import person_ref with context %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "ContactPage",
-      "name": "Contact | {{ SITENAME|e }}",
+      "name": {{ ("Contact | " ~ SITENAME)|tojson }},
       "url": "{{ CANONICAL_SITEURL }}/contact/",
-      "mainEntity": {
-        "@id": "{{ CANONICAL_SITEURL }}/#person"
-      }
+      "mainEntity": {{ person_ref() }}
     },
     {
       "@type": "BreadcrumbList",

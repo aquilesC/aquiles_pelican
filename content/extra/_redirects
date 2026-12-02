@@ -6,6 +6,8 @@
 /solbion/ /work/ 301
 /services/deep-dive /services/ 301
 /services/deep-dive/ /services/ 301
+/services/golden-hour /services/sparring/ 301
+/services/golden-hour/ /services/sparring/ 301
 /index2.html / 301
 /articles/index2.html /articles/ 301
 
@@ -59,8 +61,8 @@
 /how_to_write_a_good_cover_letter_for_a_job/ /how-to-write-a-good-cover-letter-for-a-job/ 301
 /my-offer /services/ 301
 /my-offer/ /services/ 301
-/my-offer/mentorship-and-consulting /services/golden-hour/ 301
-/my-offer/mentorship-and-consulting/ /services/golden-hour/ 301
+/my-offer/mentorship-and-consulting /services/sparring/ 301
+/my-offer/mentorship-and-consulting/ /services/sparring/ 301
 /my-offer/scientific-entrepreneurship /services/ 301
 /my-offer/scientific-entrepreneurship/ /services/ 301
 /my-offer/training /services/workshop/ 301

@@ -9,27 +9,27 @@
 {% block og_type %}article{% endblock %}
 {% block og_title %}{{ page.title }} | {{ SITENAME }}{% endblock %}
 {% block og_description %}{{ page.summary|default(page.title)|striptags|truncate(200) }}{% endblock %}
-{% block og_image %}{% if page.hero_image %}{{ CANONICAL_SITEURL }}/{{ page.hero_image }}{% else %}{{ CANONICAL_SITEURL }}/{{ DEFAULT_OG_IMAGE }}{% endif %}{% endblock %}
+{% block og_image %}{% set og_slug = page.slug|replace('/', '-') %}{% if page.hero_image %}{{ CANONICAL_SITEURL }}/{{ page.hero_image }}{% elif OG_IMAGES is defined and og_slug in OG_IMAGES %}{{ CANONICAL_SITEURL }}/images/og/{{ og_slug }}.png{% else %}{{ CANONICAL_SITEURL }}/{{ DEFAULT_OG_IMAGE }}{% endif %}{% endblock %}
 
 {% block structured_data %}
+{% from 'includes/person_jsonld.html' import person_ref, thesis_node with context %}
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Article",
-      "headline": "{{ page.title|e }}",
-      "description": "{{ page.summary|default(page.title)|striptags|truncate(200)|e }}",
+      "headline": {{ page.title|striptags|tojson }},
+      "description": {{ page.seo_description|default(page.summary)|default(page.title)|striptags|truncate(200)|tojson }},
       "url": "{{ CANONICAL_SITEURL }}/{{ page.url }}",
-      "image": "{% if page.hero_image %}{{ CANONICAL_SITEURL }}/{{ page.hero_image }}{% else %}{{ CANONICAL_SITEURL }}/{{ DEFAULT_OG_IMAGE }}{% endif %}",
+      "image": "{{ self.og_image() }}",
       {% if page.date %}"datePublished": "{{ page.date.isoformat() }}",{% endif %}
       "dateModified": "{{ (page.modified if page.modified else page.date).isoformat() if page.date else BUILD_DATE }}",
-      "author": {
-        "@id": "{{ CANONICAL_SITEURL }}/#person"
-      },
+      "author": {{ person_ref() }},
       "publisher": {
         "@id": "{{ CANONICAL_SITEURL }}/#person"
-      },
+      },{% if page.slug == 'phd' %}
+      "about": { "@id": "{{ THESIS.handle }}" },{% endif %}
       "mainEntityOfPage": {
         "@type": "WebPage",
         "@id": "{{ CANONICAL_SITEURL }}/{{ page.url }}"
@@ -53,11 +53,12 @@
         {
           "@type": "ListItem",
           "position": 3,
-          "name": "{{ page.company|default(page.title)|e }}",
+          "name": {{ page.company|default(page.title)|striptags|tojson }},
           "item": "{{ CANONICAL_SITEURL }}/{{ page.url }}"
         }
       ]
-    }
+    }{% if page.slug == 'phd' %},
+    {{ thesis_node() }}{% endif %}
   ]
 }
 </script>

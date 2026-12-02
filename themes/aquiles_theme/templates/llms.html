@@ -1,6 +1,10 @@
 # Aquiles Carattino
 
-> Team Lead, Product Development at Orange Quantum Systems (OrangeQS) in Delft, Netherlands. Deep-tech product and engineering leader with over 10 years of experience bringing quantum computing, semiconductor, and scientific instrumentation products from laboratory research to market.
+> Team Lead, Product Development at Orange Quantum Systems (OrangeQS) in Delft, Netherlands. Physicist (PhD, Leiden University) and deep-tech product and engineering leader with over 10 years of experience bringing quantum computing, semiconductor, and scientific instrumentation products from laboratory research to market. Author of the book *Python for the Lab*.
+
+This site, {{ CANONICAL_SITEURL }}/, is the canonical profile of Aquiles Carattino. LinkedIn and the other profiles below mirror it.
+
+Disambiguation: not to be confused with Marcelo D. Carattino (renal physiology research), nor with the unrelated site aquiles.io.
 
 ## Summary
 
@@ -10,27 +14,33 @@
   - Business Developer & Product Manager at [VSParticle](https://www.vsparticle.com) (Jan 2025 – Jun 2026): Jobs to be Done (JTBD) roadmapping for P1/G1 nanoprinting platforms and semiconductor business development for Spark Ablation calibration.
   - Instrumentation Software Specialist & Deep-Tech Product Advisor (Jul 2023 – Jan 2025): Software architecture, technical hiring, code reviews, training, and product strategy via Python for the Lab and Scipreneurs.
   - Co-Founder at Dispertech (Aug 2018 – Jun 2023): University spinout building nanoparticle and exosome characterization instruments (NanoCET, NanoQNT); raised NWO Take-Off, VC pre-seed, and seed funding.
-  - Author & Instructor at [Python for the Lab](https://www.pythonforthelab.com) (2017 – 2025): Published the book *Python for the Lab* (2020) and delivered 3-day European instrumentation software workshops.
+  - Author & Instructor at [Python for the Lab]({{ PYTHON_FOR_THE_LAB_URL }}) (2017 – 2025): Published the book *Python for the Lab* (2020) and delivered 3-day European instrumentation software workshops.
   - Scientific Software Developer at Uetke (2017 – 2018).
   - Doctoral Researcher (PhD, Physics) at Leiden University (2012 – 2016): Gold nanorod photoluminescence, anti-Stokes background-free imaging, and calibration-free optical nano-thermometry.
   - Research Assistant at Tenaris (2011 – 2012).
-- **Education:** PhD in Physics (Leiden University, 2012–2016); Licenciatura en Ciencias Físicas (University of Buenos Aires, 2004–2010); Physics Exchange (UNICAMP, 2008).
+- **Education:** PhD in Physics (Leiden University; thesis defended {{ THESIS.defense_date_text }}, supervisor {{ THESIS.supervisor }}); Licenciatura en Ciencias Físicas (University of Buenos Aires, 2004–2010); Physics Exchange (UNICAMP, 2008).
 - **Languages:** English, Spanish, Portuguese, Italian, French.
 - **Core Expertise:** {{ PERSON_PROFILE.knows_about|join(', ') }}.
 
-## Canonical Profiles
+## Profiles
 
-- Website: {{ CANONICAL_SITEURL }}/
-- LinkedIn (Source of Truth): https://www.linkedin.com/in/{{ LINKEDIN_USERNAME }}/
+- Canonical profile: {{ CANONICAL_SITEURL }}/
+- LinkedIn: https://www.linkedin.com/in/{{ LINKEDIN_USERNAME }}/
 - GitHub: https://github.com/{{ GITHUB_USERNAME }}
-- Python for the Lab: {{ PYTHON_FOR_THE_LAB_URL }}
-- Digital Garden: {{ DIGITAL_GARDEN_URL }}
 - ORCID: {{ ORCID_URL }}
+
+## Projects
+
+{% for p in PROJECTS %}
+- [{{ p.name }}]({{ p.url }}) ({{ p.role }}, {{ p.period }}): {{ p.summary }}
+{% endfor %}
 
 ## Key Pages
 
 - [Home]({{ CANONICAL_SITEURL }}/)
-- [Experience, Timeline & Publications]({{ CANONICAL_SITEURL }}/work/)
+- [Experience & Timeline]({{ CANONICAL_SITEURL }}/work/)
+- [Projects]({{ CANONICAL_SITEURL }}/projects/)
+- [Publications, Book & PhD Thesis]({{ CANONICAL_SITEURL }}/publications/)
 - [Orange Quantum Systems Case Study]({{ CANONICAL_SITEURL }}/orange-quantum-systems/)
 - [VSParticle Case Study]({{ CANONICAL_SITEURL }}/vsparticle/)
 - [Dispertech Case Study]({{ CANONICAL_SITEURL }}/dispertech/)
@@ -38,15 +48,26 @@
 - [Leiden University PhD Research]({{ CANONICAL_SITEURL }}/phd/)
 - [Writing & Essays Archive]({{ CANONICAL_SITEURL }}/articles/)
 - [Speaking & Advisory]({{ CANONICAL_SITEURL }}/services/)
+- [Media Kit (bios)]({{ CANONICAL_SITEURL }}/media-kit/)
 - [Contact]({{ CANONICAL_SITEURL }}/contact/)
 
-## Book & Peer-Reviewed Publications
+## Book
 
-{% for pub in PUBLICATIONS_LIST %}
-- [{{ pub.title }}]({{ pub.url }}) ({{ pub.venue }}, {{ pub.year }}): {{ pub.description }}
+- [{{ BOOK.title }}]({{ BOOK.url }}) ({{ BOOK.publisher }}, {{ BOOK.year }}; ISBN {{ BOOK.isbn }}; {{ BOOK.pages }} pages): {{ BOOK.description }}
+
+## PhD Thesis
+
+- [{{ THESIS.title }}]({{ THESIS.handle }}) ({{ THESIS.institution }}, defended {{ THESIS.defense_date_text }}; supervisor {{ THESIS.supervisor }}; {{ THESIS.series }}, ISBN {{ THESIS.isbn }}).
+
+## Peer-Reviewed Publications & Preprints
+
+{% for pub in PUBLICATIONS_LIST if pub.doi %}
+- [{{ pub.title }}](https://doi.org/{{ pub.doi }}) ({{ pub.venue }}, {{ pub.year }}; DOI {{ pub.doi }}). {{ pub.authors }}. {{ pub.description }}
 {% endfor %}
 
 ## Selected Writing & Essays
+
+Full text of every essay: {{ CANONICAL_SITEURL }}/feeds/all.atom.xml
 
 {% for article in articles %}
 - [{{ article.title }}]({{ CANONICAL_SITEURL }}/{{ article.url }}){% if article.category %} [{{ article.category.name }}]{% endif %}: {{ article.summary|striptags|replace('\n', ' ') }}

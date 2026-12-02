@@ -1,5 +1,19 @@
-# Allow unrestricted access to all search engines and AI crawlers
+# Allow unrestricted access to all search engines and AI crawlers (D4).
 User-agent: *
+Allow: /
+
+# Named AI search and training crawlers: explicitly welcome.
+User-agent: GPTBot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
 Allow: /
 
 Sitemap: https://www.aquiles.me/sitemap.xml

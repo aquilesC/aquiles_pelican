@@ -1,8 +1,8 @@
 #!/usr/bin/env python
 # -*- coding: utf-8 -*-
 """
-Generate Open Graph (OG) images for articles.
-Reads article markdown files, extracts title and summary,
+Generate Open Graph (OG) images for articles and pages.
+Reads article and page markdown files, extracts title and summary,
 and generates OG images using an SVG template.
 """
 
@@ -27,6 +27,7 @@ OG_HEIGHT = 630
 
 # Paths
 ARTICLES_DIR = Path("content/articles")
+PAGES_DIR = Path("content/pages")
 OUTPUT_DIR = Path("content/images/og")
 TEMPLATE_PATH = Path("og_template.svg")
 
@@ -161,8 +162,9 @@ def generate_og_image(article_file: Path, output_dir: Path, force: bool = False)
         print(f"⚠️  Skipping {article_file.name}: No slug found")
         return
     
-    # Output filename
-    output_file = output_dir / f"{metadata['slug']}.png"
+    # Output filename. Page slugs can be nested (services/workshop); the
+    # templates look the image up as the slug with "/" replaced by "-".
+    output_file = output_dir / f"{metadata['slug'].replace('/', '-')}.png"
     
     # Skip if file exists and force is not set
     if output_file.exists() and not force:
@@ -255,17 +257,18 @@ def main():
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
     generate_default_og_image(OUTPUT_DIR, force=args.force)
     
-    # Find all markdown files in articles directory
-    article_files = list(ARTICLES_DIR.glob("*.md"))
-    
-    if not article_files:
-        print(f"⚠️  No markdown files found in {ARTICLES_DIR}")
+    # Articles, then pages (including nested ones such as services/*.md)
+    article_files = sorted(ARTICLES_DIR.glob("*.md"))
+    page_files = sorted(PAGES_DIR.rglob("*.md"))
+
+    if not article_files and not page_files:
+        print(f"⚠️  No markdown files found in {ARTICLES_DIR} or {PAGES_DIR}")
         return
-    
-    print(f"🎨 Generating OG images for {len(article_files)} articles...\n")
-    
-    for article_file in sorted(article_files):
-        generate_og_image(article_file, OUTPUT_DIR, force=args.force)
+
+    print(f"🎨 Generating OG images for {len(article_files)} articles and {len(page_files)} pages...\n")
+
+    for md_file in article_files + page_files:
+        generate_og_image(md_file, OUTPUT_DIR, force=args.force)
     
     print(f"\n✨ Done! Generated images saved to {OUTPUT_DIR}")
 

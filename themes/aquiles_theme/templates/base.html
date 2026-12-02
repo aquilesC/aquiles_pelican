@@ -26,7 +26,7 @@
   <meta property="og:url" content="{{ self.canonical_url() }}" />
   <meta property="og:title" content="{% block og_title %}{{ self.title() }}{% endblock %}" />
   <meta property="og:description" content="{% block og_description %}{{ self.description() }}{% endblock %}" />
-  <meta property="og:image" content="{% block og_image %}{{ CANONICAL_SITEURL }}/{{ DEFAULT_OG_IMAGE }}{% endblock %}" />
+  <meta property="og:image" content="{% block og_image %}{% set og_slug = page.slug|replace('/', '-') if (page is defined and page) else '' %}{% if og_slug and OG_IMAGES is defined and og_slug in OG_IMAGES %}{{ CANONICAL_SITEURL }}/images/og/{{ og_slug }}.png{% else %}{{ CANONICAL_SITEURL }}/{{ DEFAULT_OG_IMAGE }}{% endif %}{% endblock %}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
 
@@ -50,6 +50,9 @@
   <link rel="stylesheet" href="{{ SITEURL }}/theme/css/style.css?v={{ CSS_VERSION }}" />
 
   <!-- Feeds & Identity -->
+  {% if FEED_ALL_ATOM %}
+  <link rel="alternate" type="application/atom+xml" title="{{ SITENAME }} - Full-text Atom Feed" href="{{ CANONICAL_SITEURL }}/{{ FEED_ALL_ATOM }}" />
+  {% endif %}
   {% if FEED_ALL_RSS %}
   <link rel="alternate" type="application/rss+xml" title="{{ SITENAME }} - RSS Feed" href="{{ CANONICAL_SITEURL }}/{{ FEED_ALL_RSS }}" />
   {% endif %}

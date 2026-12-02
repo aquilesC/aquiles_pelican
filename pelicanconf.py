@@ -97,7 +97,7 @@ TWITTER_USERNAME = None
 GITHUB_USERNAME = 'aquilesC'
 LINKEDIN_USERNAME = 'aquic'
 DIGITAL_GARDEN_URL = 'https://notes.aquiles.me/digital_garden'
-PYTHON_FOR_THE_LAB_URL = 'https://www.pythonforthelab.com'
+PYTHON_FOR_THE_LAB_URL = 'https://pythonforthelab.com/'
 ORCID_URL = 'https://orcid.org/0000-0002-1781-7565'
 DISPLAY_PAGES_ON_MENU = True
 DISPLAY_CATEGORIES_ON_MENU = False
@@ -113,11 +113,12 @@ PERSON_PROFILE = {
     'employer_url': 'https://orangeqs.com',
     'location': 'Delft, South Holland, Netherlands',
     'region': 'The Randstad, Netherlands',
+    # Profiles that identify him, and nothing else (D6): LinkedIn, GitHub, ORCID.
+    # Projects (Python for the Lab, the garden) are Organization/WebSite nodes
+    # with founder/author = #person, not sameAs. Add Scholar/Wikidata once they exist.
     'same_as': [
         'https://www.linkedin.com/in/aquic/',
         'https://github.com/aquilesC',
-        'https://www.pythonforthelab.com',
-        'https://notes.aquiles.me/digital_garden',
         'https://orcid.org/0000-0002-1781-7565',
     ],
     'knows_about': [
@@ -337,61 +338,202 @@ EDUCATION_LIST = [
     },
 ]
 
-# Selected Publications & Book (synced with LinkedIn)
+# Book, papers and thesis. Shown on /publications/ and /work/, and in llms.txt.
+# DOIs, authors and pages checked against Crossref (2026-12-02); thesis against
+# the Leiden repository record (hdl.handle.net/1887/46596).
+BOOK = {
+    'title': 'Python for the Lab',
+    'year': '2020',
+    'date_iso': '2020-10-11',
+    'isbn': '9781716517686',
+    'publisher': 'Lulu.com',
+    'pages': 190,
+    'format': 'Paperback',
+    'url': 'https://pythonforthelab.com/books/',
+    'description': (
+        'Hands-on guide to controlling scientific instruments with Python, covering environment setup, '
+        'drivers, Model-View-Controller architecture, and reproducible experiments.'
+    ),
+}
+
+THESIS = {
+    'title': 'Gold nanorod photoluminescence: applications to imaging and temperature sensing',
+    'institution': 'Leiden University',
+    'institution_url': 'https://www.universiteitleiden.nl/',
+    'degree': 'PhD in Physics',
+    'defense_date': '2017-03-09',
+    'defense_date_text': '9 March 2017',
+    'supervisor': 'Prof. Michel Orrit',
+    'series': 'Casimir PhD Series',
+    'isbn': '9789085932888',
+    'handle': 'https://hdl.handle.net/1887/46596',
+}
+
 PUBLICATIONS_LIST = [
     {
         'title': 'Python for the Lab',
-        'venue': 'Self-published Book',
+        'venue': 'Book (Lulu.com, ISBN 9781716517686)',
         'year': '2020',
         'date_iso': '2020-10-11',
         'type': 'Book',
-        'description': 'Hands-on guide to controlling scientific instruments with Python, covering environment setup, drivers, Model-View-Controller architecture, and reproducible experiments.',
-        'url': 'https://www.pythonforthelab.com/books/',
+        'description': BOOK['description'],
+        'url': BOOK['url'],
+        'authors': 'Aquiles Carattino',
     },
     {
         'title': 'Challenges of implementing nano-specific safety and safe-by-design principles in academia',
-        'venue': 'NanoImpact',
+        'venue': 'NanoImpact 19, 100243',
         'year': '2020',
         'date_iso': '2020-07-01',
         'type': 'ScholarlyArticle',
         'description': 'Peer-reviewed analysis of practical barriers to implementing safe-by-design nanomaterials workflows in academic research.',
         'url': 'https://www.sciencedirect.com/science/article/pii/S2452074820300379',
+        'doi': '10.1016/j.impact.2020.100243',
+        'authors': 'Lya G. Soeteman-Hernández, Gerhard A. Blab, Aquiles Carattino, Frans Dekker, Susan Dekkers, Marte van der Linden, Alex van Silfhout, Cornelle W. Noorlander',
+    },
+    {
+        'title': 'PyNTA: An Open Source Software Application for Live Particle Tracking',
+        'venue': 'Preprints.org (preprint)',
+        'year': '2019',
+        'date_iso': '2019-06-25',
+        'type': 'ScholarlyArticle',
+        'description': 'Open-source Python application for live nanoparticle tracking analysis, controlling the camera and tracking particles while the experiment runs.',
+        'url': 'https://doi.org/10.20944/preprints201906.0251.v1',
+        'doi': '10.20944/preprints201906.0251.v1',
+        'authors': 'Sanli Faez, Aquiles Carattino, Allard Mosk',
     },
     {
         'title': 'Gold Nanoparticles as Absolute Nanothermometers',
-        'venue': 'Nano Letters',
+        'venue': 'Nano Letters 18(2), 874–880',
         'year': '2017',
         'date_iso': '2017-12-22',
         'type': 'ScholarlyArticle',
         'description': 'Calibration-free optical nano-thermometry based on anti-Stokes photoluminescence of single gold nanorods.',
         'url': 'https://pubs.acs.org/doi/abs/10.1021/acs.nanolett.7b04145',
+        'doi': '10.1021/acs.nanolett.7b04145',
+        'authors': 'Aquiles Carattino, Martín Caldarola, Michel Orrit',
     },
     {
         'title': 'Background Suppression in Imaging Gold Nanorods through Detection of Anti-Stokes Emission',
-        'venue': 'Biophysical Journal',
+        'venue': 'Biophysical Journal 111(11), 2492–2499',
         'year': '2016',
         'date_iso': '2016-12-06',
         'type': 'ScholarlyArticle',
         'description': 'High-contrast, background-free optical imaging strategy for metallic nanoparticles in complex biological environments.',
         'url': 'https://www.sciencedirect.com/science/article/pii/S0006349516309948',
+        'doi': '10.1016/j.bpj.2016.10.035',
+        'authors': 'Aquiles Carattino, Veer I.P. Keizer, Marcel J.M. Schaaf, Michel Orrit',
     },
     {
         'title': 'In situ tuning of gold nanorod plasmon through oxidative cyanide etching',
-        'venue': 'Physical Chemistry Chemical Physics (PCCP)',
+        'venue': 'Physical Chemistry Chemical Physics 18(23), 15619–15624',
         'year': '2016',
         'date_iso': '2016-05-19',
         'type': 'ScholarlyArticle',
         'description': 'Automated single-particle spectroscopy tracking real-time shape and plasmon resonance changes during chemical etching.',
         'url': 'https://pubs.rsc.org/en/content/articlehtml/2016/cp/c6cp01679k',
+        'doi': '10.1039/c6cp01679k',
+        'authors': 'Aquiles Carattino, Saumyakanti Khatua, Michel Orrit',
     },
     {
         'title': 'Influence of the Glass Transition on Rotational Dynamics of Dyes in Thin Polymer Films: Single-Molecule and Ensemble Experiments',
-        'venue': 'Journal of Physical Chemistry A',
+        'venue': 'Journal of Physical Chemistry A 118(45), 10309–10317',
         'year': '2014',
         'date_iso': '2014-05-29',
         'type': 'ScholarlyArticle',
         'description': 'Single-molecule and ensemble fluorescence measurements probing nanoscale polymer dynamics near the glass transition.',
         'url': 'https://pubs.acs.org/doi/abs/10.1021/jp500272y',
+        'doi': '10.1021/jp500272y',
+        'authors': 'Beatriz Araoz, Aquiles Carattino, Daniela Täuber, Christian von Borczyskowski, Pedro F. Aramendia',
+    },
+]
+
+# Past workshops (D5, confirmed in ../DECISIONS.md). Dates come from the
+# PFTL workshop repo names (LMU: from its last commits). Newest first.
+WORKSHOPS = [
+    {'host': 'National Physical Laboratory (NPL)', 'city': 'Teddington', 'country': 'United Kingdom', 'date_iso': '2024-12', 'date_text': 'December 2024',
+     'url': 'https://github.com/PFTL/NPL_241202'},
+    {'host': 'National Physical Laboratory (NPL)', 'city': 'Teddington', 'country': 'United Kingdom', 'date_iso': '2024-04', 'date_text': 'April 2024'},
+    {'host': 'Universität Hamburg', 'city': 'Hamburg', 'country': 'Germany', 'date_iso': '2020-03', 'date_text': 'March 2020'},
+    {'host': 'FOTEC', 'city': 'Wiener Neustadt', 'country': 'Austria', 'date_iso': '2019-06', 'date_text': 'June 2019'},
+    {'host': 'LMU Munich', 'city': 'Munich', 'country': 'Germany', 'date_iso': '2019-04', 'date_text': 'April 2019'},
+    {'host': 'Vrije Universiteit Amsterdam', 'city': 'Amsterdam', 'country': 'Netherlands', 'date_iso': '2019-01', 'date_text': 'January 2019'},
+    {'host': 'Vrije Universiteit Amsterdam', 'city': 'Amsterdam', 'country': 'Netherlands', 'date_iso': '2018-12', 'date_text': 'December 2018'},
+    {'host': 'TU Delft', 'city': 'Delft', 'country': 'Netherlands', 'date_iso': '2018-08', 'date_text': 'August 2018'},
+]
+
+# /projects/. D1: never list Venturi Labs or Solbion here.
+# schema: Organization (founder) | WebSite (author) | SoftwareSourceCode (author)
+PROJECTS = [
+    {
+        'name': 'Orange Quantum Systems',
+        'role': 'Team Lead, Product Development',
+        'period': '2026 – present',
+        'summary': 'Employer. I lead the 14-person team building automated testing and characterization systems for quantum processing units (QPUs).',
+        'url': 'https://orangeqs.com',
+        'internal_url': '/orange-quantum-systems/',
+        'schema': 'employer',
+    },
+    {
+        'name': 'Python for the Lab',
+        'role': 'Founder & author',
+        'period': 'Since 2017',
+        'summary': 'Book, blog and courses on controlling scientific instruments with Python. Workshops for universities and national labs across Europe.',
+        'url': 'https://pythonforthelab.com/',
+        'internal_url': '/python-for-the-lab/',
+        'schema': 'Organization',
+    },
+    {
+        'name': 'Digital garden',
+        'role': 'Author',
+        'period': 'Since 2020',
+        'summary': 'Working notes, in public: half-finished thoughts on science, product, entrepreneurship and life, linked to each other.',
+        'url': 'https://notes.aquiles.me/',
+        'schema': 'WebSite',
+    },
+    {
+        'name': 'Dispertech',
+        'role': 'Co-founder',
+        'period': '2018 – 2023',
+        'summary': 'University spinout building instruments for nanoparticle and exosome characterization (NanoCET, NanoQNT).',
+        'url': 'https://www.dispertech.com',
+        'internal_url': '/dispertech/',
+        'schema': 'Organization',
+    },
+    {
+        'name': 'Scipreneurs',
+        'role': 'Initiator',
+        'period': 'Since 2023',
+        'summary': 'A field guide for scientists who want to turn their research into a company.',
+        'url': 'https://www.scipreneurs.org',
+        'schema': 'Organization',
+    },
+    {
+        'name': 'Experimentor',
+        'role': 'Author',
+        'period': 'Open source',
+        'summary': 'Modular Model-View-Controller Python framework for automating scientific instruments and running reproducible experiments.',
+        'url': 'https://github.com/aquilesC/experimentor',
+        'schema': 'SoftwareSourceCode',
+        'language': 'Python',
+    },
+    {
+        'name': 'PyNTA',
+        'role': 'Co-author',
+        'period': 'Open source',
+        'summary': 'Live nanoparticle tracking analysis in Python: camera control, tracking and analysis while the experiment runs.',
+        'url': 'https://github.com/aquilesC/PyNTA',
+        'schema': 'SoftwareSourceCode',
+        'language': 'Python',
+    },
+    {
+        'name': 'Static website builder',
+        'role': 'Author',
+        'period': 'Open source',
+        'summary': 'Turns a folder of Markdown notes into the static site behind the digital garden.',
+        'url': 'https://github.com/aquilesC/static_website_builder',
+        'schema': 'SoftwareSourceCode',
+        'language': 'Python',
     },
 ]
 
@@ -447,7 +589,7 @@ ADVISORY_OFFERINGS = [
         ),
         'details': 'Selective 1:1 Conversation',
         'link_text': 'Learn More',
-        'link_url': '/services/golden-hour/'
+        'link_url': '/services/sparring/'
     },
 ]
 

@@ -9,16 +9,26 @@
     </a>
 
     <!-- Primary Desktop Navigation -->
-    <nav class="hidden md:flex items-center gap-lg" aria-label="Primary">
+    <nav class="hidden lg:flex items-center gap-lg" aria-label="Primary">
       <a href="{{ SITEURL }}/work/"
          class="nav-link"
          {% if (page and page.slug == 'work') or (page and page.template == 'work-page') %}aria-current="page"{% endif %}>
         Experience
       </a>
+      <a href="{{ SITEURL }}/projects/"
+         class="nav-link"
+         {% if page and page.slug == 'projects' %}aria-current="page"{% endif %}>
+        Projects
+      </a>
       <a href="{{ SITEURL }}/articles/"
          class="nav-link"
          {% if (output_file and 'articles/' in output_file) or (article is defined) or (category is defined) or (tag is defined) %}aria-current="page"{% endif %}>
         Writing
+      </a>
+      <a href="{{ SITEURL }}/services/"
+         class="nav-link"
+         {% if page and (page.slug == 'services' or page.slug.startswith('services/')) %}aria-current="page"{% endif %}>
+        Speaking
       </a>
       <a href="{{ SITEURL }}/contact/"
          class="nav-link"
@@ -28,7 +38,7 @@
     </nav>
 
     <!-- Desktop Utilities / LinkedIn CTA -->
-    <div class="hidden md:flex items-center gap-md">
+    <div class="hidden lg:flex items-center gap-md">
       {% if LINKEDIN_USERNAME %}
       <a href="https://www.linkedin.com/in/{{ LINKEDIN_USERNAME }}/"
          target="_blank"
@@ -43,7 +53,7 @@
     <!-- Mobile Menu Button -->
     <button type="button"
             id="mobile-menu-toggle"
-            class="menu-toggle md:hidden"
+            class="menu-toggle lg:hidden"
             popovertarget="mobile-menu"
             aria-label="Toggle menu"
             aria-controls="mobile-menu">
@@ -53,7 +63,7 @@
   </div>
 
   <!-- Mobile Menu (Native Popover with JS fallback) -->
-  <div id="mobile-menu" popover class="mobile-menu md:hidden">
+  <div id="mobile-menu" popover class="mobile-menu lg:hidden">
     <nav class="flex flex-col mb-lg" aria-label="Mobile">
       <a href="{{ SITEURL }}/"
          class="nav-link"
@@ -65,10 +75,20 @@
          {% if (page and page.slug == 'work') or (page and page.template == 'work-page') %}aria-current="page"{% endif %}>
         Experience
       </a>
+      <a href="{{ SITEURL }}/projects/"
+         class="nav-link"
+         {% if page and page.slug == 'projects' %}aria-current="page"{% endif %}>
+        Projects
+      </a>
       <a href="{{ SITEURL }}/articles/"
          class="nav-link"
          {% if (output_file and 'articles/' in output_file) or (article is defined) or (category is defined) or (tag is defined) %}aria-current="page"{% endif %}>
         Writing
+      </a>
+      <a href="{{ SITEURL }}/services/"
+         class="nav-link"
+         {% if page and (page.slug == 'services' or page.slug.startswith('services/')) %}aria-current="page"{% endif %}>
+        Speaking
       </a>
       <a href="{{ SITEURL }}/contact/"
          class="nav-link"

@@ -1,0 +1,134 @@
+{#
+  The canonical Person entity (https://www.aquiles.me/#person).
+  person_full(): the complete node. Output it on / and /work/ (ProfilePages).
+  person_ref():  a stub that still carries a name, for every other page that
+                 references #person (Google needs at least a name there).
+  Use inside a JSON-LD @graph or as a property value. Strings go through
+  |tojson, never "{{ x|e }}" (that writes &amp; into JSON).
+#}
+{% macro person_full() -%}
+{
+  "@type": "Person",
+  "@id": "{{ CANONICAL_SITEURL }}/#person",
+  "name": {{ PERSON_PROFILE.name|tojson }},
+  "alternateName": {{ PERSON_PROFILE.alternate_name|tojson }},
+  "url": "{{ CANONICAL_SITEURL }}/",
+  "image": "{{ CANONICAL_SITEURL }}/images/aquiles_carattino_bw.jpeg",
+  "jobTitle": {{ PERSON_PROFILE.job_title|tojson }},
+  "description": {{ SITE_DESCRIPTION|tojson }},
+  "worksFor": {
+    "@type": "Organization",
+    "name": {{ PERSON_PROFILE.employer|tojson }},
+    "alternateName": {{ PERSON_PROFILE.employer_short|tojson }},
+    "url": {{ PERSON_PROFILE.employer_url|tojson }}
+  },
+  "homeLocation": {
+    "@type": "Place",
+    "name": {{ PERSON_PROFILE.location|tojson }}
+  },
+  "alumniOf": [
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "Leiden University",
+      "sameAs": "https://www.universiteitleiden.nl/"
+    },
+    {
+      "@type": "CollegeOrUniversity",
+      "name": "University of Buenos Aires",
+      "sameAs": "https://www.uba.ar/"
+    }
+  ],
+  "hasCredential": {
+    "@type": "EducationalOccupationalCredential",
+    "credentialCategory": "degree",
+    "name": {{ THESIS.degree|tojson }},
+    "recognizedBy": {
+      "@type": "CollegeOrUniversity",
+      "name": {{ THESIS.institution|tojson }}
+    }
+  },
+  "knowsAbout": {{ PERSON_PROFILE.knows_about|tojson }},
+  "knowsLanguage": {{ PERSON_PROFILE.languages|map(attribute='name')|list|tojson }},
+  "sameAs": {{ PERSON_PROFILE.same_as|tojson }}
+}
+{%- endmacro %}
+
+{% macro person_ref() -%}
+{
+  "@type": "Person",
+  "@id": "{{ CANONICAL_SITEURL }}/#person",
+  "name": {{ PERSON_PROFILE.name|tojson }},
+  "url": "{{ CANONICAL_SITEURL }}/"
+}
+{%- endmacro %}
+
+{#- The book, as a graph node with a stable @id. -#}
+{% macro book_node() -%}
+{
+  "@type": "Book",
+  "@id": "{{ CANONICAL_SITEURL }}/#book-python-for-the-lab",
+  "name": {{ BOOK.title|tojson }},
+  "url": {{ BOOK.url|tojson }},
+  "isbn": {{ BOOK.isbn|tojson }},
+  "bookFormat": "https://schema.org/{{ BOOK.format }}",
+  "numberOfPages": {{ BOOK.pages }},
+  "datePublished": {{ BOOK.date_iso|tojson }},
+  "publisher": {
+    "@type": "Organization",
+    "name": {{ BOOK.publisher|tojson }}
+  },
+  "description": {{ BOOK.description|tojson }},
+  "inLanguage": "en",
+  "author": { "@id": "{{ CANONICAL_SITEURL }}/#person" }
+}
+{%- endmacro %}
+
+{#- One paper (an item of PUBLICATIONS_LIST with a DOI). -#}
+{% macro paper_node(pub) -%}
+{
+  "@type": "ScholarlyArticle",
+  "@id": "https://doi.org/{{ pub.doi }}",
+  "name": {{ pub.title|tojson }},
+  "headline": {{ pub.title|truncate(110, True, '…')|tojson }},
+  "url": {{ pub.url|tojson }},
+  "sameAs": "https://doi.org/{{ pub.doi }}",
+  "identifier": {
+    "@type": "PropertyValue",
+    "propertyID": "DOI",
+    "value": {{ pub.doi|tojson }}
+  },
+  "datePublished": {{ pub.date_iso|tojson }},
+  "description": {{ pub.description|tojson }},
+  "isPartOf": {{ pub.venue|tojson }},
+  "author": [
+    {%- for name in pub.authors.split(', ') %}
+    {% if name == PERSON_PROFILE.name %}{ "@id": "{{ CANONICAL_SITEURL }}/#person" }{% else %}{ "@type": "Person", "name": {{ name|tojson }} }{% endif %}{% if not loop.last %},{% endif %}
+    {%- endfor %}
+  ]
+}
+{%- endmacro %}
+
+{#- The PhD thesis. -#}
+{% macro thesis_node() -%}
+{
+  "@type": "Thesis",
+  "@id": "{{ THESIS.handle }}",
+  "name": {{ THESIS.title|tojson }},
+  "url": {{ THESIS.handle|tojson }},
+  "inSupportOf": {{ THESIS.degree|tojson }},
+  "datePublished": {{ THESIS.defense_date|tojson }},
+  "isbn": {{ THESIS.isbn|tojson }},
+  "inLanguage": "en",
+  "sourceOrganization": {
+    "@type": "CollegeOrUniversity",
+    "name": {{ THESIS.institution|tojson }},
+    "sameAs": {{ THESIS.institution_url|tojson }}
+  },
+  "contributor": {
+    "@type": "Person",
+    "name": "Michel Orrit",
+    "description": "Doctoral supervisor"
+  },
+  "author": { "@id": "{{ CANONICAL_SITEURL }}/#person" }
+}
+{%- endmacro %}
