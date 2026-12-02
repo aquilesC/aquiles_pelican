@@ -1,0 +1,12 @@
+{
+  // Must match the Worker/project name in the Cloudflare dashboard.
+  "name": "aquiles-pelican",
+  "compatibility_date": "2026-12-01",
+  // Static-assets-only Worker: serve Pelican's build output.
+  // _headers and _redirects in output/ are honoured as on Pages.
+  "assets": {
+    "directory": "./output",
+    "not_found_handling": "404-page",
+    "html_handling": "auto-trailing-slash"
+  }
+}
