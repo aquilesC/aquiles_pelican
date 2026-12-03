@@ -28,10 +28,10 @@
 - **Articles are personal.** Don't rewrite them. Templates, pages, metadata and schema may be changed.
 - **This site is the persona hub.** The canonical Person entity is `https://www.aquiles.me/#person`. Other sites reference that `@id`; define the full node only here.
 - **D1: no links out to Venturi Labs or Solbion.** Aquiles is not publicly their founder (it conflicts with his OrangeQS employment). This site never links to venturi-labs.eu or solbion.com, and never lists them in /projects/, llms.txt, `sameAs` or the Person schema. Keep `/solbion` → `/work/`. (They may link here; that is fine.)
-- **Two-way links are encouraged** with Python for the Lab (`https://pythonforthelab.com/`), the digital garden (`https://notes.aquiles.me/`) and Dispertech: past or disclosed activities.
+- **Two-way links are encouraged** with Python for the Lab (`https://www.pythonforthelab.com/`), the digital garden (`https://notes.aquiles.me/`) and Dispertech: past or disclosed activities.
 - **D4: AI crawlers allowed.** robots.txt allows all search and training bots. Don't add AI-bot disallows.
 - **D5: workshops.** The most recent was NPL (UK), December 2024 (`github.com/PFTL/NPL_241202`). Earlier workshops (NPL, LMU, VU, TU Delft, FOTEC, Hamburg) are confirmed and listed in `../DECISIONS.md`.
 - **D6: LinkedIn is the only social profile.**
   - Person `sameAs`/`rel="me"` = LinkedIn (`https://www.linkedin.com/in/aquic/`), GitHub and ORCID only.
   - No X/Twitter, Mastodon or Bluesky links.
-  - Python for the Lab is a project, not a profile. Reference it as a founded Organization or Book, not in `sameAs`. Use its canonical URL `https://pythonforthelab.com/` (no www).
+  - Python for the Lab is a project, not a profile. Reference it as a founded Organization or Book, not in `sameAs`. Use its canonical URL `https://www.pythonforthelab.com/` (with www).

@@ -97,7 +97,7 @@ TWITTER_USERNAME = None
 GITHUB_USERNAME = 'aquilesC'
 LINKEDIN_USERNAME = 'aquic'
 DIGITAL_GARDEN_URL = 'https://notes.aquiles.me/digital_garden'
-PYTHON_FOR_THE_LAB_URL = 'https://pythonforthelab.com/'
+PYTHON_FOR_THE_LAB_URL = 'https://www.pythonforthelab.com/'
 ORCID_URL = 'https://orcid.org/0000-0002-1781-7565'
 DISPLAY_PAGES_ON_MENU = True
 DISPLAY_CATEGORIES_ON_MENU = False
@@ -349,7 +349,7 @@ BOOK = {
     'publisher': 'Lulu.com',
     'pages': 190,
     'format': 'Paperback',
-    'url': 'https://pythonforthelab.com/books/',
+    'url': 'https://www.pythonforthelab.com/books/',
     'description': (
         'Hands-on guide to controlling scientific instruments with Python, covering environment setup, '
         'drivers, Model-View-Controller architecture, and reproducible experiments.'
@@ -479,7 +479,7 @@ PROJECTS = [
         'role': 'Founder & author',
         'period': 'Since 2017',
         'summary': 'Book, blog and courses on controlling scientific instruments with Python. Workshops for universities and national labs across Europe.',
-        'url': 'https://pythonforthelab.com/',
+        'url': 'https://www.pythonforthelab.com/',
         'internal_url': '/python-for-the-lab/',
         'schema': 'Organization',
     },
